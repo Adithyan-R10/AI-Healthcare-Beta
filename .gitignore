@@ -1,0 +1,15 @@
+# Python virtual environment
+backend/venv/
+
+# Python cache
+backend/__pycache__/
+__pycache__/
+
+# Python compiled files
+*.pyc
+
+# Environment/secrets
+.env
+
+# VS Code settings
+.vscode/
