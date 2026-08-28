@@ -8,6 +8,8 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.tree import plot_tree
 import matplotlib.pyplot as plt
 
+import joblib
+
 # --------------------------------
 # Load synthetic dataset
 # --------------------------------
@@ -46,6 +48,14 @@ tree.fit(X_synthetic, y_synthetic)
 
 print("\nDecision tree trained successfully!")
 
+# --------------------------------
+# Save trained decision tree
+# --------------------------------
+
+
+joblib.dump(tree, "decision_tree.pkl")
+
+print("Decision tree saved as decision_tree.pkl")
 
 # --------------------------------
 # Evaluate fidelity
