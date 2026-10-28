@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OncoExplain | Explainable Breast Cancer AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✳</div><div><strong>OncoExplain</strong><small>Explainable AI Platform</small></div></div>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span>▦</span> Overview</button>
+        <button class="nav-link" data-view="ann"><span>▤</span> ANN · Tabular Analysis</button>
+        <button class="nav-link" data-view="cnn"><span>◫</span> CNN · Image Analysis</button>
+        <button class="nav-link" data-view="about"><span>ⓘ</span> About Project</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="status"><span class="status-dot" id="backend-dot"></span><span id="backend-status">Backend not checked</span></div><small>Research prototype · Not for clinical diagnosis</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">TKM COLLEGE OF ENGINEERING · GROUP 14</span><h1 id="page-title">Project Overview</h1></div><span class="pill">Research Prototype</span></header>
+      <section class="view active" id="view-overview">
+        <div class="hero"><div><span class="hero-tag">MULTIMODAL EXPLAINABLE AI</span><h2>Understand the prediction.<br><em>Not just the result.</em></h2><p>Breast cancer prediction using numerical cell features and histopathology images, with transparent explanations for each model.</p><button class="primary" data-go="ann">Start an analysis <span>→</span></button></div><div class="hero-graphic" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-symbol">✳</div></div></div>
+        <div class="section-heading"><div><h3>Choose an analysis</h3><p>Two models, each with its own explanation method.</p></div></div>
+        <div class="cards"><button class="feature-card" data-go="ann"><div class="feature-icon teal">▤</div><span class="mini-label">STRUCTURED DATA</span><h3>ANN Classification</h3><p>Enter 30 cell-nucleus measurements to classify a breast mass and explore model reasoning.</p><div class="tags"><span>SHAP</span><span>LIME</span><span>Decision Tree</span></div><span class="card-action">Open tabular analysis →</span></button><button class="feature-card" data-go="cnn"><div class="feature-icon violet">◫</div><span class="mini-label">MEDICAL IMAGING</span><h3>CNN Classification</h3><p>Upload a breast histopathology image to classify it and visualize influential regions.</p><div class="tags"><span>Histopathology</span><span>Grad-CAM</span></div><span class="card-action">Open image analysis →</span></button></div>
+        <div class="notice"><strong>Important:</strong> This is an academic demonstration. Model predictions and visual explanations are not medical diagnoses.</div>
+      </section>
+      <section class="view" id="view-ann">
+        <div class="section-heading"><div><span class="eyebrow">MODEL 01 · WISCONSIN DIAGNOSTIC DATASET</span><h2>ANN Tabular Analysis</h2><p>Provide all 30 numerical measurements in the same units and feature order used during model training.</p></div></div>
+        <div class="two-column"><div class="panel"><div class="panel-header"><div><h3>Patient sample features</h3><p>All fields are required for prediction.</p></div><div class="sample-actions"><button type="button" class="btn-chip" id="sample-benign" title="Fill typical benign Wisconsin Diagnostic values">Sample Benign</button><button type="button" class="btn-chip" id="sample-malignant" title="Fill typical malignant Wisconsin Diagnostic values">Sample Malignant</button><span class="counter">30 inputs</span></div></div><form id="ann-form"><div id="feature-fields"></div><div class="form-actions"><button class="secondary" type="reset">Clear inputs</button><button class="primary" id="ann-submit" type="submit">Run ANN Prediction →</button></div></form></div>
+        <div class="result-stack"><div class="panel"><div class="panel-header"><div><h3>Prediction result</h3><p>Returned by your trained ANN model.</p></div></div><div class="empty-state" id="ann-empty"><span class="empty-icon">▤</span><strong>Awaiting feature values</strong><p>Enter the measurements and run a prediction to view results.</p></div><div class="hidden" id="ann-result"><span class="mini-label">PREDICTED CLASS</span><h2 id="ann-class">—</h2><div class="confidence"><span>Model confidence</span><strong id="ann-confidence">—</strong></div><div class="progress"><div id="ann-progress"></div></div><div class="prob-row"><span id="ann-prob-benign">P(Benign): —</span><span id="ann-prob-malignant">P(Malignant): —</span></div><p class="muted" id="ann-result-note"></p><button class="btn-report" id="ann-pdf-btn" type="button"><span>📄</span> Download Research Report (PDF)</button></div></div><div class="panel"><h3>Explainable AI insights</h3><p class="muted">SHAP, LIME and surrogate decision-tree explanations from your backend.</p><div class="explanation"><h4>SHAP feature contributions</h4><div id="shap-content" class="explain-empty">Available after a prediction.</div></div><div class="explanation"><h4>LIME local explanation</h4><div id="lime-content" class="explain-empty">Available after a prediction.</div></div><div class="explanation"><h4>Decision-tree IF–THEN rules</h4><div id="tree-content" class="explain-empty">Available after a prediction.</div></div></div></div></div>
+      </section>
+      <section class="view" id="view-cnn">
+        <div class="section-heading"><div><span class="eyebrow">MODEL 02 · BREAST HISTOPATHOLOGY</span><h2>CNN Image Analysis</h2><p>Upload a breast tissue image for CNN classification and Grad-CAM visualization.</p></div></div>
+        <div class="two-column"><div class="panel"><h3>Upload histopathology image</h3><p class="muted">Accepted formats: PNG, JPG, JPEG. Maximum size: 10 MB.</p><label class="dropzone" for="image-input" id="dropzone"><span class="upload-icon">↑</span><strong>Choose an image</strong><span>or drag and drop it here</span><small>PNG / JPG / JPEG · up to 10 MB</small></label><input type="file" id="image-input" accept="image/png,image/jpeg" hidden /><div class="preview-wrap hidden" id="preview-wrap"><img id="image-preview" alt="Selected histopathology image preview"/><div id="filename" class="muted"></div></div><button class="primary full" id="cnn-submit" disabled>Analyze Image →</button></div>
+        <div class="result-stack"><div class="panel"><h3>CNN prediction</h3><div class="empty-state" id="cnn-empty"><span class="empty-icon">◫</span><strong>No image analyzed</strong><p>Upload an image and select Analyze Image.</p></div><div id="cnn-result" class="hidden"><span class="mini-label">PREDICTED CLASS</span><h2 id="cnn-class">—</h2><div class="confidence"><span>Model confidence</span><strong id="cnn-confidence">—</strong></div><div class="progress"><div id="cnn-progress"></div></div><div class="prob-row"><span id="cnn-prob-benign">P(Benign): —</span><span id="cnn-prob-malignant">P(Malignant): —</span></div><p class="muted" id="cnn-result-note"></p><button class="btn-report" id="cnn-pdf-btn" type="button"><span>📄</span> Download Image Analysis Report (PDF)</button></div></div><div class="panel"><h3>Grad-CAM explanation</h3><p class="muted">Highlights regions that influenced the CNN's prediction; not a validated tumour segmentation.</p><div id="gradcam-status-badge" class="cam-badge hidden"></div><p id="gradcam-status-note" class="cam-status-note muted hidden"></p><div class="empty-state" id="gradcam-empty"><span class="empty-icon">◎</span><strong>Heatmap not available yet</strong><p>Grad-CAM will appear here when returned by the backend.</p></div><img id="gradcam-image" class="gradcam hidden" alt="Grad-CAM explanation overlay" /></div></div></div>
+      </section>
+      <section class="view" id="view-about"><div class="panel about-panel"><span class="eyebrow">FINAL YEAR ENGINEERING PROJECT</span><h2>Cancer Detection Using Explainable AI</h2><p>This prototype combines an ANN for Wisconsin Diagnostic Breast Cancer tabular data with a CNN for breast histopathology images.</p><div class="about-grid"><div><h3>Tabular branch</h3><p>Artificial Neural Network, SHAP, LIME, and surrogate decision-tree rules.</p></div><div><h3>Image branch</h3><p>Attention-guided CNN-inspired histopathology classification and Grad-CAM.</p></div></div><div class="notice">Educational and research use only. This interface must not be used to diagnose, screen, or treat patients.</div></div></section>
+      <footer>OncoExplain · Group 14 · Explainable AI for Healthcare Research</footer>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
