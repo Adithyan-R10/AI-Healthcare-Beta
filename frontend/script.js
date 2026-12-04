@@ -351,7 +351,7 @@ $('cnn-submit').addEventListener('click', async () => {
       $('gradcam-empty').classList.add('hidden');
 
       if (badge) {
-        badge.textContent = `Grad-CAM Active (Layer: ${data.gradcam_target_layer || 'res_block3'})`;
+        badge.textContent = `Grad-CAM Active (Layer: ${data.gradcam_target_layer || 'backbone[-1]'})`;
         badge.className = 'cam-badge success';
         badge.classList.remove('hidden');
       }
@@ -363,15 +363,15 @@ $('cnn-submit').addEventListener('click', async () => {
       $('gradcam-image').classList.add('hidden');
       $('gradcam-empty').classList.remove('hidden');
       $('gradcam-empty').querySelector('p').textContent =
-        data.gradcam_status || 'Grad-CAM explanation could not be generated (spatial attention gate saturated to zero).';
+        data.gradcam_status || 'Grad-CAM explanation could not be generated for this image.';
 
       if (badge) {
-        badge.textContent = 'Attention Saturated (CAM Zero)';
+        badge.textContent = 'Grad-CAM Unavailable';
         badge.className = 'cam-badge warning';
         badge.classList.remove('hidden');
       }
       if (note) {
-        note.textContent = data.gradcam_status || 'In this ADBNet checkpoint, excessive intermediate activations collapse spatial attention to zero.';
+        note.textContent = data.gradcam_status || 'Grad-CAM explanation could not be generated for this image.';
         note.classList.remove('hidden');
       }
     }

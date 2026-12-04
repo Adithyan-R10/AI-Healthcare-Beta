@@ -1,0 +1,15 @@
+index,filename,magnification,category,true_label,pred_label,is_correct,confidence,prob_benign,prob_malignant,old_implementation_status,old_cam_max,new_rb2_layercam_max,new_rb2_layercam_std,active_area_fraction,class_discrimination_correlation,adebayo_sanity_correlation,deletion_test_auc,insertion_test_auc
+1,test_patient_SOB_M_MC-14-18842_malignant_SOB_M_MC-14-18842-40-010.png,40X,True Positive (Malignant),Malignant,Malignant,True,0.9807,0.0193,0.9807,FAILED (CAM saturated to 0),0.0,14543944704.0,1491410688.0,0.0062,0.2674,0.7716,0.9759,0.9807
+2,SOB_M_MC-14-13413-100-006.png,100X,True Positive (Malignant),Malignant,Malignant,True,0.9807,0.0193,0.9807,FAILED (CAM saturated to 0),0.0,17252577280.0,2263371520.0,0.0123,0.4426,0.4609,0.9675,0.9807
+3,SOB_M_DC-14-11951-200-011.png,200X,True Positive (Malignant),Malignant,Malignant,True,0.9807,0.0193,0.9807,FAILED (CAM saturated to 0),0.0,8774488064.0,1114582528.0,0.0067,0.2378,0.2407,0.9766,0.9807
+4,SOB_M_MC-14-10147-400-005_malligant.png,400X,True Positive (Malignant),Malignant,Malignant,True,0.726,0.274,0.726,ACTIVE,0.088033,10.633763,1.754147,0.0253,0.0226,0.9995,0.783,0.3223
+5,SOB_B_A-14-22549AB-40-002-benign.png,40X,True Negative (Benign),Benign,Benign,True,0.9559,0.9559,0.0441,ACTIVE,0.063599,6.781443,0.969213,0.0176,0.0412,0.207,0.1791,0.9697
+6,test_patient_SOB_B_TA-14-16184_benign_SOB_B_TA-14-16184-100-023.png,100X,True Negative (Benign),Benign,Benign,True,0.9671,0.9671,0.0329,ACTIVE,0.0098206,3.303011,0.331043,0.0042,0.2587,1.0,0.2772,0.8178
+7,SOB_B_F-14-21998CD-200-004.png,200X,True Negative (Benign),Benign,Benign,True,0.9403,0.9403,0.0597,ACTIVE,0.059108,9.690022,1.280154,0.011,-0.0369,-0.0414,0.2601,0.9706
+8,test_patient_SOB_B_F-14-21998CD_benign_SOB_B_F-14-21998CD-400-028.png,400X,True Negative (Benign),Benign,Benign,True,0.9846,0.9846,0.0154,ACTIVE,0.019354,3.357253,0.460307,0.006,0.1933,0.9999,0.4996,0.9932
+9,SOB_B_PT-14-21998AB-40-034.png,40X,False Positive (Benign -> Malignant),Benign,Malignant,False,0.96,0.04,0.96,ACTIVE,0.031757,4.728961,0.801129,0.0411,0.6617,0.6506,0.9511,0.9626
+10,SOB_B_TA-14-13200-100-005.png,100X,False Positive (Benign -> Malignant),Benign,Malignant,False,0.8932,0.1068,0.8932,ACTIVE,0.070133,6.274159,1.270695,0.0358,0.2692,0.9979,0.9558,0.7531
+11,SOB_B_F-14-25197-400-058.png,400X,False Positive (Benign -> Malignant),Benign,Malignant,False,0.7099,0.2901,0.7099,ACTIVE,0.060369,9.631578,1.405776,0.0197,0.4385,0.4371,0.9143,0.8497
+12,SOB_M_DC-14-3909-40-005.png,40X,False Negative (Malignant -> Benign),Malignant,Benign,False,0.8714,0.8714,0.1286,ACTIVE,0.06051,20.316408,2.373275,0.0062,0.1913,0.5226,0.2083,0.9315
+13,SOB_M_LC-14-15570-100-006.png,100X,False Negative (Malignant -> Benign),Malignant,Benign,False,0.6118,0.6118,0.3882,ACTIVE,0.10398,46.990269,4.420319,0.0038,0.4531,0.4532,0.1227,0.6899
+14,SOB_M_DC-14-12312-200-021.png,200X,False Negative (Malignant -> Benign),Malignant,Benign,False,0.8053,0.8053,0.1947,ACTIVE,0.052247,6.678365,1.125957,0.0294,0.1701,0.1692,0.1604,0.6262

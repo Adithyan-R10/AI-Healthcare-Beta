@@ -282,7 +282,7 @@ def generate_image_pdf(
     styles = _get_base_styles()
     story = []
 
-    _build_header(story, styles, "Breast Histopathology Image Analysis (ADBNet CNN)")
+    _build_header(story, styles, "Breast Histopathology Image Analysis (EffNetV2-ViT)")
 
     # 1. Prediction summary card
     pred_color = ALERT_RED if prediction.lower() == "malignant" else SUCCESS_TEAL
@@ -303,7 +303,7 @@ def generate_image_pdf(
             Paragraph("<b>Image Source:</b>", styles["body"]),
             Paragraph(filename or "Uploaded specimen", styles["body"]),
             Paragraph("<b>Model Architecture:</b>", styles["body"]),
-            Paragraph("ADBNet (Deep Broad + CBAM)", styles["body"]),
+            Paragraph("EffNetV2-ViT (EfficientNetV2-S + ViT)", styles["body"]),
         ]
     ]
     summary_table = Table(summary_data, colWidths=[1.5 * inch, 2.0 * inch, 1.5 * inch, 2.0 * inch])
@@ -352,14 +352,14 @@ def generate_image_pdf(
             cam_buf = io.BytesIO(cam_data)
             cam_rl = RLImage(cam_buf, width=3.2 * inch, height=2.4 * inch)
             img_cells.append(cam_rl)
-            headers.append(Paragraph("<b>Grad-CAM Saliency Overlay (Layer: res_block3)</b>", styles["body"]))
+            headers.append(Paragraph("<b>Grad-CAM Saliency Overlay (Layer: backbone[-1])</b>", styles["body"]))
         except Exception:
             img_cells.append(Paragraph("Heatmap decoding error.", styles["body"]))
             headers.append(Paragraph("<b>Grad-CAM Overlay</b>", styles["body"]))
     else:
         note_txt = (
             gradcam_note
-            or "Grad-CAM explanation could not be computed for this sample because the spatial attention mask saturated at zero in float32."
+            or "Grad-CAM explanation could not be computed for this sample."
         )
         img_cells.append(Paragraph(f"<i>{note_txt}</i>", styles["body"]))
         headers.append(Paragraph("<b>Grad-CAM Status</b>", styles["body"]))

@@ -3,7 +3,7 @@ main.py
 FastAPI Backend for OncoExplain: Explainable Breast Cancer Detection.
 Multimodal support:
 1. Tabular ANN classification (30 WDBC features) + LIME, SHAP, and Decision Tree surrogate rules.
-2. Breast histopathology image classification (ADBNet CNN) + Grad-CAM explanation.
+2. Breast histopathology image classification (Hybrid EffNetV2-ViT) + Grad-CAM explanation.
 3. PDF report generation for both pipelines.
 """
 
@@ -116,26 +116,26 @@ print("[*] LIME and Fast SHAP explainers initialized successfully.")
 
 
 # =========================================================
-# 3. Load CNN Histopathology Model (ADBNet)
+# 3. Load Histopathology Image Model (EffNetV2-ViT Hybrid)
 # =========================================================
 
-CNN_CHECKPOINT_PATH = BASE_DIR / "adbnet_best_checkpoint.pth"
+CNN_CHECKPOINT_PATH = BASE_DIR / "effnetv2_vit_binary_best.pth"
 CNN_DEVICE = torch.device("cpu")
 cnn_model = None
 cnn_transform = None
 cnn_load_error = None
 
 try:
-    from cnn_model import load_adbnet_checkpoint
-    from exposure_fusion import get_inference_transform
+    from cnn_model import load_effnetv2_vit_checkpoint
+    from exposure_fusion import get_effnetv2_vit_transform
 
     if CNN_CHECKPOINT_PATH.exists():
-        cnn_model, cnn_checkpoint = load_adbnet_checkpoint(
+        cnn_model, cnn_checkpoint = load_effnetv2_vit_checkpoint(
             str(CNN_CHECKPOINT_PATH), device=str(CNN_DEVICE)
         )
         cnn_model.eval()
-        cnn_transform = get_inference_transform(image_size=128)
-        print(f"[*] ADBNet CNN image model loaded successfully (epoch {cnn_checkpoint.get('epoch', 'N/A')}).")
+        cnn_transform = get_effnetv2_vit_transform(image_size=224, use_clahe=True)
+        print(f"[*] EffNetV2-ViT image model loaded successfully ({cnn_checkpoint.get('num_keys', 'N/A')} tensors).")
     else:
         cnn_load_error = f"Checkpoint file not found at {CNN_CHECKPOINT_PATH}"
         print(f"[!] WARNING: {cnn_load_error}. Tabular endpoints remain operational.")
@@ -143,7 +143,7 @@ except Exception as exc:
     cnn_model = None
     cnn_transform = None
     cnn_load_error = str(exc)
-    print(f"[!] WARNING: ADBNet could not be loaded: {exc}. Tabular endpoints remain operational.")
+    print(f"[!] WARNING: EffNetV2-ViT could not be loaded: {exc}. Tabular endpoints remain operational.")
 
 
 # =========================================================
@@ -278,8 +278,8 @@ def predict_tabular_internal(features: list[float]):
 
 def generate_gradcam(image_tensor: torch.Tensor, original_image: Image.Image):
     """
-    Generate a Grad-CAM explanation targeting the primary convolutional feature block
-    'cnn_model.res_block3' (512 channels, 8x8 spatial resolution).
+    Generate a Grad-CAM explanation targeting the final convolutional stage of
+    the EfficientNetV2-S backbone 'cnn_model.backbone[-1]' (1280 channels, 7x7 spatial resolution).
     """
     activations = {}
     gradients = {}
@@ -288,7 +288,7 @@ def generate_gradcam(image_tensor: torch.Tensor, original_image: Image.Image):
         activations["val"] = output
         output.register_hook(lambda grad: gradients.__setitem__("val", grad))
 
-    target_layer = cnn_model.res_block3
+    target_layer = cnn_model.backbone[-1]
     hook = target_layer.register_forward_hook(forward_hook)
 
     try:
@@ -315,20 +315,21 @@ def generate_gradcam(image_tensor: torch.Tensor, original_image: Image.Image):
             "Could not capture activations or gradients from the target convolutional layer."
         )
 
-    feature_maps = feature_maps[0].detach()  # [512, 8, 8]
-    grads = grads[0].detach()                # [512, 8, 8]
+    feature_maps = feature_maps[0].detach()  # [1280, 7, 7]
+    grads = grads[0].detach()                # [1280, 7, 7]
 
     # Global Average Pooling of gradients to compute channel importance weights
-    weights = grads.mean(dim=(1, 2), keepdim=True)  # [512, 1, 1]
-    cam = torch.sum(weights * feature_maps, dim=0)  # [8, 8]
+    weights = grads.mean(dim=(1, 2), keepdim=True)  # [1280, 1, 1]
+    cam = torch.sum(weights * feature_maps, dim=0)  # [7, 7]
     cam = F.relu(cam)
+    cam_min = cam.min().item()
+    cam = cam - cam_min
     cam_max = cam.max().item()
 
     if cam_max <= 1e-8 or not np.isfinite(cam_max):
-        # Attention saturation or zero gradient state
         status_msg = (
-            "Grad-CAM could not be generated for this image: the spatial attention mask in the ADBNet "
-            "attention module saturated to zero, preventing gradient flow back to convolutional feature maps."
+            "Grad-CAM could not be generated for this image because target layer gradients "
+            "did not produce non-zero spatial activation."
         )
         return (
             logits.detach(),
@@ -343,7 +344,7 @@ def generate_gradcam(image_tensor: torch.Tensor, original_image: Image.Image):
     cam_normalized = cam / cam_max
     cam_resized = F.interpolate(
         cam_normalized.unsqueeze(0).unsqueeze(0),
-        size=(128, 128),
+        size=(224, 224),
         mode="bilinear",
         align_corners=False
     )[0, 0].cpu().numpy()
@@ -353,8 +354,8 @@ def generate_gradcam(image_tensor: torch.Tensor, original_image: Image.Image):
     heatmap_colored = cv2.applyColorMap(heatmap_uint8, cv2.COLORMAP_JET)
     heatmap_rgb = cv2.cvtColor(heatmap_colored, cv2.COLOR_BGR2RGB)
 
-    base_image = np.array(original_image.resize((128, 128), Image.Resampling.BILINEAR))
-    overlay = cv2.addWeighted(base_image, 0.60, heatmap_rgb, 0.40, 0)
+    base_image = np.array(original_image.convert("RGB").resize((224, 224), Image.Resampling.BILINEAR))
+    overlay = cv2.addWeighted(base_image, 0.55, heatmap_rgb, 0.45, 0)
 
     # Encode as Base64 PNG
     buffer = io.BytesIO()
@@ -362,7 +363,7 @@ def generate_gradcam(image_tensor: torch.Tensor, original_image: Image.Image):
     raw_b64 = base64.b64encode(buffer.getvalue()).decode("utf-8")
     data_uri = f"data:image/png;base64,{raw_b64}"
 
-    success_msg = "Grad-CAM saliency map successfully generated using target layer res_block3."
+    success_msg = "Grad-CAM saliency map successfully generated using target layer backbone[-1]."
     return logits.detach(), data_uri, raw_b64, predicted_class, True, success_msg
 
 
@@ -406,9 +407,9 @@ def process_image_bytes(contents: bytes, filename: str):
             "probability_of_benign": round(p_benign, 4),
             "probability_of_malignant": round(p_malignant, 4),
             "class_scores_are_calibrated_probabilities": False,
-            "model": "ADBNet CNN (Attention-Guided Deep Broad CNN)",
-            "input_size": "128x128",
-            "gradcam_target_layer": "res_block3",
+            "model": "EffNetV2-ViT (Hybrid EfficientNetV2-S + Vision Transformer)",
+            "input_size": "224x224",
+            "gradcam_target_layer": "backbone[-1]",
             "gradcam_available": cam_avail,
             "gradcam_status": cam_status,
             "gradcam_image": data_uri,
