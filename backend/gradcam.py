@@ -206,6 +206,3 @@ class EffNetV2ViTCAMExplainer:
             "aligned_base_image": data_uri_base,
             "cam_raw": cam_resized,
         }
-
-
-ADBNetCAMExplainer = EffNetV2ViTCAMExplainer

@@ -127,7 +127,7 @@ cnn_load_error = None
 
 try:
     from cnn_model import load_effnetv2_vit_checkpoint
-    from exposure_fusion import get_effnetv2_vit_transform
+    from preprocessing import get_effnetv2_vit_transform
 
     if CNN_CHECKPOINT_PATH.exists():
         cnn_model, cnn_checkpoint = load_effnetv2_vit_checkpoint(
