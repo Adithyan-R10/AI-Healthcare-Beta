@@ -8,6 +8,7 @@ Generates professional clinical AI research prototype PDF reports for:
 import io
 import datetime
 import base64
+from xml.sax.saxutils import escape as xml_escape
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
 from reportlab.platypus import (
@@ -159,10 +160,11 @@ def generate_tabular_pdf(
 
     # 1. Prediction summary card
     pred_color = ALERT_RED if prediction.lower() == "malignant" else SUCCESS_TEAL
+    pred_escaped = xml_escape(str(prediction).upper())
     summary_data = [
         [
             Paragraph("<b>Predicted Class:</b>", styles["body"]),
-            Paragraph(f"<font color='{pred_color.hexval()}'><b>{prediction.upper()}</b></font>", styles["h2"]),
+            Paragraph(f"<font color='{pred_color.hexval()}'><b>{pred_escaped}</b></font>", styles["h2"]),
             Paragraph("<b>Model Confidence:</b>", styles["body"]),
             Paragraph(f"<b>{confidence * 100:.2f}%</b>", styles["h2"]),
         ],
@@ -190,7 +192,7 @@ def generate_tabular_pdf(
     # 2. Decision tree rules
     story.append(Paragraph("Surrogate Decision-Tree IF-THEN Rules", styles["h2"]))
     if rules:
-        rules_text = "<br/>".join([f"• IF {r}" if not r.startswith("IF") else f"• {r}" for r in rules[:6]])
+        rules_text = "<br/>".join([xml_escape(f"• IF {r}" if not str(r).startswith("IF") else f"• {r}") for r in rules[:6]])
         story.append(Paragraph(rules_text, styles["body"]))
     else:
         story.append(Paragraph("Decision tree rules not available.", styles["body"]))
@@ -286,10 +288,12 @@ def generate_image_pdf(
 
     # 1. Prediction summary card
     pred_color = ALERT_RED if prediction.lower() == "malignant" else SUCCESS_TEAL
+    pred_escaped = xml_escape(str(prediction).upper())
+    filename_escaped = xml_escape(str(filename or "Uploaded specimen"))
     summary_data = [
         [
             Paragraph("<b>Predicted Class:</b>", styles["body"]),
-            Paragraph(f"<font color='{pred_color.hexval()}'><b>{prediction.upper()}</b></font>", styles["h2"]),
+            Paragraph(f"<font color='{pred_color.hexval()}'><b>{pred_escaped}</b></font>", styles["h2"]),
             Paragraph("<b>Model Confidence:</b>", styles["body"]),
             Paragraph(f"<b>{confidence * 100:.2f}%</b>", styles["h2"]),
         ],
@@ -301,7 +305,7 @@ def generate_image_pdf(
         ],
         [
             Paragraph("<b>Image Source:</b>", styles["body"]),
-            Paragraph(filename or "Uploaded specimen", styles["body"]),
+            Paragraph(filename_escaped, styles["body"]),
             Paragraph("<b>Model Architecture:</b>", styles["body"]),
             Paragraph("EffNetV2-ViT (EfficientNetV2-S + ViT)", styles["body"]),
         ]
@@ -330,7 +334,7 @@ def generate_image_pdf(
     # Original Image
     if original_image_bytes:
         try:
-            orig_pil = PILImage.open(io.BytesIO(original_image_bytes))
+            orig_pil = PILImage.open(io.BytesIO(original_image_bytes)).convert("RGB")
             orig_buf = io.BytesIO()
             orig_pil.save(orig_buf, format="PNG")
             orig_buf.seek(0)
@@ -357,9 +361,8 @@ def generate_image_pdf(
             img_cells.append(Paragraph("Heatmap decoding error.", styles["body"]))
             headers.append(Paragraph("<b>Grad-CAM Overlay</b>", styles["body"]))
     else:
-        note_txt = (
-            gradcam_note
-            or "Grad-CAM explanation could not be computed for this sample."
+        note_txt = xml_escape(
+            str(gradcam_note or "Grad-CAM explanation could not be computed for this sample.")
         )
         img_cells.append(Paragraph(f"<i>{note_txt}</i>", styles["body"]))
         headers.append(Paragraph("<b>Grad-CAM Status</b>", styles["body"]))

@@ -9,21 +9,18 @@ Multimodal support:
 
 from pathlib import Path
 import io
-import base64
 import datetime
 from typing import Optional
 
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse, FileResponse
+from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from PIL import Image, UnidentifiedImageError
 
 import numpy as np
-import cv2
 import torch
-import torch.nn.functional as F
 from tensorflow import keras
 import joblib
 
@@ -123,11 +120,13 @@ CNN_CHECKPOINT_PATH = BASE_DIR / "effnetv2_vit_binary_best.pth"
 CNN_DEVICE = torch.device("cpu")
 cnn_model = None
 cnn_transform = None
+cnn_explainer = None
 cnn_load_error = None
 
 try:
     from cnn_model import load_effnetv2_vit_checkpoint
     from preprocessing import get_effnetv2_vit_transform
+    from gradcam import EffNetV2ViTCAMExplainer
 
     if CNN_CHECKPOINT_PATH.exists():
         cnn_model, cnn_checkpoint = load_effnetv2_vit_checkpoint(
@@ -135,6 +134,7 @@ try:
         )
         cnn_model.eval()
         cnn_transform = get_effnetv2_vit_transform(image_size=224, use_clahe=True)
+        cnn_explainer = EffNetV2ViTCAMExplainer(cnn_model, default_layer_name="backbone[-1]")
         print(f"[*] EffNetV2-ViT image model loaded successfully ({cnn_checkpoint.get('num_keys', 'N/A')} tensors).")
     else:
         cnn_load_error = f"Checkpoint file not found at {CNN_CHECKPOINT_PATH}"
@@ -142,6 +142,7 @@ try:
 except Exception as exc:
     cnn_model = None
     cnn_transform = None
+    cnn_explainer = None
     cnn_load_error = str(exc)
     print(f"[!] WARNING: EffNetV2-ViT could not be loaded: {exc}. Tabular endpoints remain operational.")
 
@@ -273,102 +274,11 @@ def predict_tabular_internal(features: list[float]):
 
 
 # =========================================================
-# Core Logic: CNN Histopathology & Grad-CAM Visualization
+# Core Logic: Histopathology Inference & Grad-CAM (Shared Explainer)
 # =========================================================
 
-def generate_gradcam(image_tensor: torch.Tensor, original_image: Image.Image):
-    """
-    Generate a Grad-CAM explanation targeting the final convolutional stage of
-    the EfficientNetV2-S backbone 'cnn_model.backbone[-1]' (1280 channels, 7x7 spatial resolution).
-    """
-    activations = {}
-    gradients = {}
-
-    def forward_hook(module, inp, output):
-        activations["val"] = output
-        output.register_hook(lambda grad: gradients.__setitem__("val", grad))
-
-    target_layer = cnn_model.backbone[-1]
-    hook = target_layer.register_forward_hook(forward_hook)
-
-    try:
-        cnn_model.zero_grad(set_to_none=True)
-        logits = cnn_model(image_tensor)
-        predicted_class = int(torch.argmax(logits, dim=1).item())
-
-        score = logits[0, predicted_class]
-        score.backward()
-    finally:
-        hook.remove()
-        cnn_model.zero_grad(set_to_none=True)
-
-    feature_maps = activations.get("val")
-    grads = gradients.get("val")
-
-    if feature_maps is None or grads is None:
-        return (
-            logits.detach(),
-            None,
-            None,
-            predicted_class,
-            False,
-            "Could not capture activations or gradients from the target convolutional layer."
-        )
-
-    feature_maps = feature_maps[0].detach()  # [1280, 7, 7]
-    grads = grads[0].detach()                # [1280, 7, 7]
-
-    # Global Average Pooling of gradients to compute channel importance weights
-    weights = grads.mean(dim=(1, 2), keepdim=True)  # [1280, 1, 1]
-    cam = torch.sum(weights * feature_maps, dim=0)  # [7, 7]
-    cam = F.relu(cam)
-    cam_min = cam.min().item()
-    cam = cam - cam_min
-    cam_max = cam.max().item()
-
-    if cam_max <= 1e-8 or not np.isfinite(cam_max):
-        status_msg = (
-            "Grad-CAM could not be generated for this image because target layer gradients "
-            "did not produce non-zero spatial activation."
-        )
-        return (
-            logits.detach(),
-            None,
-            None,
-            predicted_class,
-            False,
-            status_msg
-        )
-
-    # Normalize CAM to [0, 1]
-    cam_normalized = cam / cam_max
-    cam_resized = F.interpolate(
-        cam_normalized.unsqueeze(0).unsqueeze(0),
-        size=(224, 224),
-        mode="bilinear",
-        align_corners=False
-    )[0, 0].cpu().numpy()
-
-    # Colorize heatmap with JET colormap and blend with resized original image
-    heatmap_uint8 = np.uint8(cam_resized * 255)
-    heatmap_colored = cv2.applyColorMap(heatmap_uint8, cv2.COLORMAP_JET)
-    heatmap_rgb = cv2.cvtColor(heatmap_colored, cv2.COLOR_BGR2RGB)
-
-    base_image = np.array(original_image.convert("RGB").resize((224, 224), Image.Resampling.BILINEAR))
-    overlay = cv2.addWeighted(base_image, 0.55, heatmap_rgb, 0.45, 0)
-
-    # Encode as Base64 PNG
-    buffer = io.BytesIO()
-    Image.fromarray(overlay).save(buffer, format="PNG")
-    raw_b64 = base64.b64encode(buffer.getvalue()).decode("utf-8")
-    data_uri = f"data:image/png;base64,{raw_b64}"
-
-    success_msg = "Grad-CAM saliency map successfully generated using target layer backbone[-1]."
-    return logits.detach(), data_uri, raw_b64, predicted_class, True, success_msg
-
-
 def process_image_bytes(contents: bytes, filename: str):
-    if cnn_model is None or cnn_transform is None:
+    if cnn_model is None or cnn_transform is None or cnn_explainer is None:
         raise HTTPException(
             status_code=503,
             detail=f"CNN image model is unavailable: {cnn_load_error or 'Weights not loaded'}."
@@ -392,14 +302,20 @@ def process_image_bytes(contents: bytes, filename: str):
 
     try:
         img_tensor = cnn_transform(pil_img).unsqueeze(0).to(CNN_DEVICE)
-        logits, data_uri, raw_b64, pred_class, cam_avail, cam_status = generate_gradcam(img_tensor, pil_img)
+        cam_res = cnn_explainer.generate_explanation(
+            image_tensor=img_tensor,
+            original_image=pil_img,
+            target_layer_name="backbone[-1]",
+            method="gradcam",
+            target_class="predicted",
+            alpha=0.45,
+        )
 
-        probs = torch.softmax(logits, dim=1)[0]
-        p_benign = float(probs[0].item())
-        p_malignant = float(probs[1].item())
-
-        result = "Benign" if pred_class == 0 else "Malignant"
-        confidence = p_benign if pred_class == 0 else p_malignant
+        p_benign = float(cam_res["prob_benign"])
+        p_malignant = float(cam_res["prob_malignant"])
+        result = cam_res["prediction"]
+        confidence = float(cam_res["confidence"])
+        cam_avail = bool(cam_res.get("success", False))
 
         return {
             "prediction": result,
@@ -409,11 +325,11 @@ def process_image_bytes(contents: bytes, filename: str):
             "class_scores_are_calibrated_probabilities": False,
             "model": "EffNetV2-ViT (Hybrid EfficientNetV2-S + Vision Transformer)",
             "input_size": "224x224",
-            "gradcam_target_layer": "backbone[-1]",
+            "gradcam_target_layer": cam_res.get("target_layer", "backbone[-1]"),
             "gradcam_available": cam_avail,
-            "gradcam_status": cam_status,
-            "gradcam_image": data_uri,
-            "gradcam_overlay_base64": raw_b64,
+            "gradcam_status": cam_res.get("status") if cam_avail else cam_res.get("error"),
+            "gradcam_image": cam_res.get("gradcam_image"),
+            "gradcam_overlay_base64": cam_res.get("gradcam_overlay_base64"),
             "gradcam_explanation": (
                 "Heatmap highlights influential receptive fields contributing to the predicted class. "
                 "It is a research saliency map, not a clinical tumor segmentation margin."

@@ -1,14 +1,16 @@
 """
 ================================================================================
-Breast Cancer Histopathology Classification (BreaKHis) with StyleGAN2-ADA
-and Hybrid EfficientNetV2 - Vision Transformer (EffNetV2-ViT)
+Breast Cancer Histopathology Classification (BreaKHis) with Morphological
+U-Net ADA-GAN and Hybrid EfficientNetV2 - Vision Transformer (EffNetV2-ViT)
 ================================================================================
 Pipeline:
 1. Dynamic Dataset Discovery & Metadata Parsing (Specimen/Patient ID, Magnification, Binary Class)
 2. Specimen-Level Stratified Train/Val/Test Split (Zero Patient Leakage)
 3. Color-Preserving CLAHE Preprocessing (LAB Color Space)
-4. Synthetic Minority Balancing via Morphological ADA-GAN (arXiv:2006.06676)
-5. Synthetic Dataset Packaging & Metadata Export (.zip + .csv)
+4. Training-Only Minority Balancing via Morphological U-Net ADA-GAN
+   (Adaptive Discriminator Augmentation inspired by Karras et al., arXiv:2006.06676;
+   this is a U-Net/residual conditional generator-discriminator GAN, not StyleGAN2)
+5. Synthetic Dataset Packaging & Metadata Export (.zip + .csv; train split only)
 6. Hybrid EffNetV2-ViT Classifier Architecture (Hayat et al., IEEE Access 2024)
 7. Mixed-Precision (AMP) Training with AdamW & Cosine Annealing LR
 8. Clinical Evaluation & Benchmarks: Accuracy, Sensitivity, Specificity, MCC, Cohen's Kappa, ROC-AUC
@@ -214,7 +216,10 @@ def apply_clahe_lab(image_rgb, clip_limit=2.0, tile_grid_size=(8, 8)):
     return cv2.cvtColor(lab_clahe, cv2.COLOR_LAB2RGB)
 
 # ==============================================================================
-# 5. Adaptive Discriminator Augmentation (ADA) - arXiv:2006.06676
+# 5. Morphological U-Net GAN with Adaptive Discriminator Augmentation (ADA-GAN)
+#    Note: Uses ADA heuristic (arXiv:2006.06676) with a residual U-Net generator
+#    and spectral-norm CNN discriminator (not StyleGAN2). Synthetic images are
+#    generated from and added strictly to the training split only.
 # ==============================================================================
 class AdaptiveAugmentPipe(nn.Module):
     def __init__(self, target_heuristic=0.6, p_step=0.01):
@@ -480,6 +485,11 @@ def train_ada_gan(df, output_dir, gan_epochs=30, z_dim=64):
     train_df = pd.concat([df[df["split"] == "train"], synth_df], ignore_index=True)
     val_df = df[df["split"] == "val"].reset_index(drop=True)
     test_df = df[df["split"] == "test"].reset_index(drop=True)
+
+    # Synthetic samples are strictly restricted to train_df (split="train");
+    # val_df and test_df contain only real held-out patient specimens.
+    assert (val_df["subtype"] != "synthetic").all(), "Synthetic images must not appear in validation set!"
+    assert (test_df["subtype"] != "synthetic").all(), "Synthetic images must not appear in test set!"
 
     print(f"\nBalanced Dataset Status:")
     print(f"Train Benign: {(train_df['label'] == 0).sum()} (Real: {len(benign_train_paths)}, Synthetic: {len(synth_df)})")

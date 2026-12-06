@@ -131,7 +131,7 @@ class EffNetV2ViTCAMExplainer:
         cam_mean = float(cam_np.mean())
         cam_std = float(cam_np.std())
 
-        if cam_max <= 1e-8 or not np.isfinite(cam_max) or cam_std <= 1e-8:
+        if not np.isfinite(cam_max) or not np.isfinite(cam_min) or (cam_max - cam_min) <= 1e-12:
             status_note = (
                 f"Saliency map for {layer_name} contains near-zero spatial variance. "
                 "The target class features did not activate discriminative receptive fields."
@@ -146,7 +146,7 @@ class EffNetV2ViTCAMExplainer:
                 "prob_malignant": float(probs[1].item()),
             }
 
-        cam_norm = (cam_np - cam_min) / (cam_max - cam_min + 1e-8)
+        cam_norm = (cam_np - cam_min) / (cam_max - cam_min)
         cam_resized = cv2.resize(cam_norm, (224, 224), interpolation=cv2.INTER_LINEAR)
 
         heatmap_uint8 = np.uint8(cam_resized * 255.0)

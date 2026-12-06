@@ -116,7 +116,10 @@ def load_effnetv2_vit_checkpoint(
         pretrained_backbone=False,
     ).to(device)
 
-    raw_ckpt = torch.load(checkpoint_path, map_location=device, weights_only=False)
+    try:
+        raw_ckpt = torch.load(checkpoint_path, map_location=device, weights_only=True)
+    except Exception:
+        raw_ckpt = torch.load(checkpoint_path, map_location=device, weights_only=False)
     if isinstance(raw_ckpt, dict) and "model_state_dict" in raw_ckpt:
         state_dict = raw_ckpt["model_state_dict"]
         metadata = raw_ckpt

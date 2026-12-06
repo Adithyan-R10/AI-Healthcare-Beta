@@ -105,7 +105,7 @@ async function fetchJSON(url, options) {
     try {
       const body = await response.json();
       detail = typeof body.detail === 'string' ? body.detail : detail;
-    } catch {}
+    } catch { }
     throw new Error(detail);
   }
   return response.json();
@@ -264,7 +264,14 @@ if ($('ann-pdf-btn')) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      if (!response.ok) throw new Error('Failed to generate report from backend.');
+      if (!response.ok) {
+        let detail = 'Failed to generate report from backend.';
+        try {
+          const errBody = await response.json();
+          if (typeof errBody.detail === 'string') detail = errBody.detail;
+        } catch { }
+        throw new Error(detail);
+      }
       const blob = await response.blob();
       const downloadUrl = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -398,7 +405,14 @@ if ($('cnn-pdf-btn')) {
         method: 'POST',
         body: form
       });
-      if (!response.ok) throw new Error('Failed to generate image report from backend.');
+      if (!response.ok) {
+        let detail = 'Failed to generate image report from backend.';
+        try {
+          const errBody = await response.json();
+          if (typeof errBody.detail === 'string') detail = errBody.detail;
+        } catch { }
+        throw new Error(detail);
+      }
       const blob = await response.blob();
       const downloadUrl = URL.createObjectURL(blob);
       const a = document.createElement('a');

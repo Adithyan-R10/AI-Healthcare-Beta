@@ -26,3 +26,6 @@ reportlab==5.1.0
 matplotlib==3.11.1
 requests==2.34.2
 tqdm==4.70.0
+
+# Optional (used only for Kaggle training script plotting in train_effnetv2_vit.py)
+# seaborn>=0.13.0
