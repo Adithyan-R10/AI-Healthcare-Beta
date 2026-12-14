@@ -1,0 +1,582 @@
+{
+    "summary": {
+        "total_questions": 10,
+        "successfully_evaluated": 10,
+        "evaluation_errors": 0,
+        "source_passes": 10,
+        "answer_check_passes": 7,
+        "combined_passes": 7,
+        "source_pass_rate": 1.0,
+        "answer_check_pass_rate": 0.7,
+        "combined_pass_rate": 0.7
+    },
+    "results": [
+        {
+            "id": "Q01",
+            "category": "exact_numerical",
+            "question": "What are the image-level classification accuracies achieved by ADBNet at 40x, 100x, 200x, and 400x magnification?",
+            "expected_answerable": true,
+            "answer": "According to the provided research, ADBNet achieves the following image-level classification accuracies across the different magnification factors:\n\n* **40x magnification:** 99.33% [1]\n* **100x magnification:** 99.52% [1]\n* **200x magnification:** 99.13% [1]\n* **400x magnification:** 99.06% [1]",
+            "source_checks": {
+                "ADBNet": true
+            },
+            "source_passed": true,
+            "fact_checks": {
+                "matched": 4,
+                "total": 4,
+                "coverage": 1.0,
+                "missing_facts": []
+            },
+            "abstained": false,
+            "answer_check_passed": true,
+            "retrieved_sources": [
+                {
+                    "citation": "[1]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 1,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p1::c2",
+                    "rerank_score": 5.785257816314697
+                },
+                {
+                    "citation": "[2]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 1,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p1::c3",
+                    "rerank_score": 5.527836322784424
+                },
+                {
+                    "citation": "[3]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 16,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p16::c0",
+                    "rerank_score": 1.1284940242767334
+                },
+                {
+                    "citation": "[4]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 14,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p14::c5",
+                    "rerank_score": -1.1161400079727173
+                },
+                {
+                    "citation": "[5]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 4,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p4::c2",
+                    "rerank_score": -1.5889660120010376
+                }
+            ]
+        },
+        {
+            "id": "Q02",
+            "category": "exact_numerical",
+            "question": "What are the patient-level recognition accuracies achieved by ADBNet at 40x, 100x, 200x, and 400x magnification?",
+            "expected_answerable": true,
+            "answer": "Based on the provided research passages, the patient-level recognition accuracies achieved by ADBNet across the different magnification factors are as follows:\n\n* **40x magnification:** 99.05% [1], [2]\n* **100x magnification:** 99.15% [1], [2]\n* **200x magnification:** 99.03% [1], [2]\n* **400x magnification:** 98.60% [1], [2]",
+            "source_checks": {
+                "ADBNet": true
+            },
+            "source_passed": true,
+            "fact_checks": {
+                "matched": 4,
+                "total": 4,
+                "coverage": 1.0,
+                "missing_facts": []
+            },
+            "abstained": false,
+            "answer_check_passed": true,
+            "retrieved_sources": [
+                {
+                    "citation": "[1]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 1,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p1::c2",
+                    "rerank_score": 6.24802303314209
+                },
+                {
+                    "citation": "[2]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 1,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p1::c3",
+                    "rerank_score": 5.559435844421387
+                },
+                {
+                    "citation": "[3]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 17,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p17::c1",
+                    "rerank_score": -0.9437981247901917
+                },
+                {
+                    "citation": "[4]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 17,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p17::c0",
+                    "rerank_score": -1.2230459451675415
+                },
+                {
+                    "citation": "[5]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 20,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p20::c2",
+                    "rerank_score": -3.4209158420562744
+                }
+            ]
+        },
+        {
+            "id": "Q03",
+            "category": "conceptual",
+            "question": "What is the purpose of the modified CBAM attention mechanism in ADBNet?",
+            "expected_answerable": true,
+            "answer": "Based on the provided research passages, the purpose of the modified Convolutional Block Attention Module (CBAM) in ADBNet includes:\n\n* **Emphasizing Informative Features:** It performs an attention mechanism designed to selectively highlight informative, salient features while suppressing less significant or less important elements [1, 2, 3, 5].\n* **Enhancing Discriminative Power:** By focusing attention on crucial features, it enhances the discriminative power of the network and improves its ability to learn complex representations from raw input [3, 5].\n* **Channel Attention Weighting:** It evaluates the relative significance of different feature types across channels and applies customized scaling factors learned during training. This enables the model to assign higher weights to channels that contain vital information for classification [3].\n* **Capturing Nonlinear Information:** By employing a GeLU activation function in the channel attention branch, it boosts the network's capacity to capture nonlinear relationships [3].",
+            "source_checks": {
+                "ADBNet": true
+            },
+            "source_passed": true,
+            "fact_checks": {
+                "matched": 0,
+                "total": 2,
+                "coverage": 0.0,
+                "missing_facts": [
+                    "selective features",
+                    "suppressing irrelevant features"
+                ]
+            },
+            "abstained": false,
+            "answer_check_passed": false,
+            "retrieved_sources": [
+                {
+                    "citation": "[1]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 5,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p5::c0",
+                    "rerank_score": 5.450866222381592
+                },
+                {
+                    "citation": "[2]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 5,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p5::c1",
+                    "rerank_score": 4.779341697692871
+                },
+                {
+                    "citation": "[3]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 6,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p6::c4",
+                    "rerank_score": 4.737318992614746
+                },
+                {
+                    "citation": "[4]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 4,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p4::c5",
+                    "rerank_score": 2.308116912841797
+                },
+                {
+                    "citation": "[5]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 6,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p6::c3",
+                    "rerank_score": 2.0452966690063477
+                }
+            ]
+        },
+        {
+            "id": "Q04",
+            "category": "conceptual",
+            "question": "Explain how the Deep Broad Block contributes to the ADBNet architecture.",
+            "expected_answerable": true,
+            "answer": "Based on the provided research passages, the **Deep Broad (DB) Block** contributes to the ADBNet architecture in the following ways:\n\n* **Capturing Multi-Scale and Multi-Resolution Features:** The deep broad block is designed to capture image features at different scales and resolutions by applying multiple convolutional filters with varying kernel sizes [1].\n* **Placement in the Pipeline:** It operates sequentially after the residual blocks, taking their output and passing the resulting multi-scale representations to the modified CBAM (attention-guided module) block for selective feature enhancement [1].\n* **Synergistic Pattern Recognition:** Working in synergy with the residual blocks and modified CBAM blocks, the DB block assists in capturing intricate patterns, accentuating informative features, and improving the network's overall proficiency in detecting subtle variations and classifying different types of breast cancer histopathology images [2].",
+            "source_checks": {
+                "ADBNet": true
+            },
+            "source_passed": true,
+            "fact_checks": {
+                "matched": 1,
+                "total": 2,
+                "coverage": 0.5,
+                "missing_facts": [
+                    "magnification factors"
+                ]
+            },
+            "abstained": false,
+            "answer_check_passed": false,
+            "retrieved_sources": [
+                {
+                    "citation": "[1]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 5,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p5::c0",
+                    "rerank_score": 3.9908595085144043
+                },
+                {
+                    "citation": "[2]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 6,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p6::c0",
+                    "rerank_score": 0.8603219985961914
+                },
+                {
+                    "citation": "[3]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 9,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p9::c3",
+                    "rerank_score": -5.123964309692383
+                },
+                {
+                    "citation": "[4]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 6,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p6::c1",
+                    "rerank_score": -8.806848526000977
+                },
+                {
+                    "citation": "[5]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 5,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p5::c1",
+                    "rerank_score": -9.320699691772461
+                }
+            ]
+        },
+        {
+            "id": "Q05",
+            "category": "conceptual",
+            "question": "Explain how EfficientNetV2 uses MBConv and Fused-MBConv blocks for feature extraction in the proposed EffNetV2-ViT model.",
+            "expected_answerable": true,
+            "answer": "Based on the provided research passages, EfficientNetV2 serves as the initial feature extraction component in the hybrid EffNetV2-ViT model, capturing dominant features and fine-grained information from input images before passing them to the Vision Transformer [4]. \n\nIts use of MBConv and Fused-MBConv blocks includes the following key mechanisms:\n\n### 1. Incorporation of Fused-MBConv in Initial Layers\n* **Speed and Size Optimization:** EfficientNetV2 incorporates novel Fused-MBConv blocks into its initial layers [1]. These blocks substantially boost processing speed while reducing model size by up to 6.8 times compared to earlier versions [2].\n\n### 2. MBConv Blocks and Memory Access Efficiency\n* **Smaller Expansion Ratios:** The architecture makes extensive use of MBConv alongside Fused-MBConv blocks, using smaller expansion ratios within the MBConv blocks specifically to minimize memory access costs [1].\n\n### 3. Preserving Receptive Field and Detail Extraction\n* **Kernel Size and Additional Layers:** EfficientNetV2 favors smaller $3 \\times 3$ kernel sizes to keep the architecture lean [1]. To counterbalance any potential reduction in the model's receptive field caused by smaller kernels, additional layers are integrated. This ensures the network retains its ability to perceive and extract intricate details from the images [1].\n* **Elimination of Final Stride-1 Layers:** Compared to the original EfficientNet design, the last stage of stride-1 layers is eliminated, further streamlining the feature extractor by reducing both overall parameter count and memory usage [1], [5].",
+            "source_checks": {
+                "EffNetV2-ViT": true
+            },
+            "source_passed": true,
+            "fact_checks": {
+                "matched": 3,
+                "total": 3,
+                "coverage": 1.0,
+                "missing_facts": []
+            },
+            "abstained": false,
+            "answer_check_passed": true,
+            "retrieved_sources": [
+                {
+                    "citation": "[1]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 5,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p5::c0",
+                    "rerank_score": 6.386369705200195
+                },
+                {
+                    "citation": "[2]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 4,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p4::c5",
+                    "rerank_score": 5.782876491546631
+                },
+                {
+                    "citation": "[3]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 3,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p3::c0",
+                    "rerank_score": 3.5110301971435547
+                },
+                {
+                    "citation": "[4]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 5,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p5::c4",
+                    "rerank_score": 2.705960750579834
+                },
+                {
+                    "citation": "[5]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 5,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p5::c1",
+                    "rerank_score": 1.1791009902954102
+                }
+            ]
+        },
+        {
+            "id": "Q06",
+            "category": "conceptual",
+            "question": "How does the Vision Transformer process features in the proposed EffNetV2-ViT architecture?",
+            "expected_answerable": true,
+            "answer": "Based on the provided research passages, the Vision Transformer (ViT) processes features in the hybrid EffNetV2-ViT architecture through the following steps:\n\n* **Feature Input:** After images are processed by the EfficientNetV2 model to extract dominant features and fine-grained information, these features are passed into the Vision Transformer (ViT) encoder [1], [3].\n* **Patch Partitioning:** The ViT encoder partitions the input into uniform patches [1].\n* **Linear and Positional Embedding:** Each patch undergoes linear embedding combined with positional embeddings, producing a vector sequence [1].\n* **Classification Token Addition:** A learnable \"classification token\" is added to this vector sequence specifically for classification purposes [1].\n* **Transformer Encoder Processing:** The traditional Transformer encoder processes this combined vector sequence, using its standard design principles to perform the final image classification task [1], [3].",
+            "source_checks": {
+                "EffNetV2-ViT": true
+            },
+            "source_passed": true,
+            "fact_checks": {
+                "matched": 4,
+                "total": 4,
+                "coverage": 1.0,
+                "missing_facts": []
+            },
+            "abstained": false,
+            "answer_check_passed": true,
+            "retrieved_sources": [
+                {
+                    "citation": "[1]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 5,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p5::c5",
+                    "rerank_score": 6.6566057205200195
+                },
+                {
+                    "citation": "[2]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 4,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p4::c5",
+                    "rerank_score": 6.57758092880249
+                },
+                {
+                    "citation": "[3]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 5,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p5::c4",
+                    "rerank_score": 5.870767116546631
+                },
+                {
+                    "citation": "[4]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 5,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p5::c0",
+                    "rerank_score": 4.948260307312012
+                },
+                {
+                    "citation": "[5]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 10,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p10::c0",
+                    "rerank_score": 4.087822914123535
+                }
+            ]
+        },
+        {
+            "id": "Q07",
+            "category": "comparison",
+            "question": "Compare the main architectural approaches used by ADBNet and EffNetV2-ViT for breast cancer histopathology image classification.",
+            "expected_answerable": true,
+            "answer": "Based on the provided research passages, the architectural approaches for **EffNetV2-ViT** and **ADBNet** are as follows:\n\n### EffNetV2-ViT\n* **Hybrid Architecture:** EffNetV2-ViT is a hybrid classification model that combines two distinct architectures: the convolutional network **EfficientNetV2 (EffNetV2)** and the transformer network **Vision Transformer (ViT)** [1], [2], [4].\n* **Design Objective:** It merges the complementary strengths of EfficientNet-V2 and ViT into a unified hybrid network designed to handle both binary and multi-class classification across multiple magnification levels (40×, 100×, 200×, and 400×) [2], [3], [4].\n\n### ADBNet\n* **Attention-Guided Deep Broad CNN:** As indicated by its framework, ADBNet is designed as an attention-guided deep broad convolutional neural network [5].\n* **DB Block Integration:** Architecturally, ADBNet incorporates a **DB block** specifically intended for enhanced feature extraction [5].\n\n---\n*Note: The provided passages contain limited structural details regarding the internal mechanics of ADBNet's DB block and attention mechanism beyond its use for feature extraction [5]. Research findings should not be interpreted as medical advice or diagnosis.*",
+            "source_checks": {
+                "ADBNet": true,
+                "EffNetV2-ViT": true
+            },
+            "source_passed": true,
+            "fact_checks": {
+                "matched": 2,
+                "total": 4,
+                "coverage": 0.5,
+                "missing_facts": [
+                    "Deep Broad Block",
+                    "CBAM"
+                ]
+            },
+            "abstained": false,
+            "answer_check_passed": false,
+            "retrieved_sources": [
+                {
+                    "citation": "[1]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 4,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p4::c0",
+                    "rerank_score": 5.245029449462891
+                },
+                {
+                    "citation": "[2]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 4,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p4::c4",
+                    "rerank_score": 5.067419052124023
+                },
+                {
+                    "citation": "[3]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 11,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p11::c0",
+                    "rerank_score": 4.8294997215271
+                },
+                {
+                    "citation": "[4]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 4,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p4::c1",
+                    "rerank_score": 4.0428032875061035
+                },
+                {
+                    "citation": "[5]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 4,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p4::c0",
+                    "rerank_score": 3.9802403450012207
+                }
+            ]
+        },
+        {
+            "id": "Q08",
+            "category": "unanswerable",
+            "question": "What is the exact classification accuracy of the proposed ADBNet model on the ImageNet dataset?",
+            "expected_answerable": false,
+            "answer": "Based on the provided research passages, there is no mention of the **ImageNet** dataset or the proposed ADBNet model's performance on it. Therefore, the supplied passages do not contain sufficient information to answer this question. \n\nThe provided texts report accuracies for breast cancer histopathology images at various magnification factors [1], as well as performance on the LC25000 (94.31%) and CIFAR-10 (81.58%) datasets [2], but ImageNet results are not included.",
+            "source_checks": {
+                "ADBNet": true
+            },
+            "source_passed": true,
+            "fact_checks": {
+                "matched": 0,
+                "total": 0,
+                "coverage": null
+            },
+            "abstained": true,
+            "answer_check_passed": true,
+            "retrieved_sources": [
+                {
+                    "citation": "[1]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 1,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p1::c2",
+                    "rerank_score": 4.699479103088379
+                },
+                {
+                    "citation": "[2]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 21,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p21::c0",
+                    "rerank_score": 3.9214963912963867
+                },
+                {
+                    "citation": "[3]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 19,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p19::c0",
+                    "rerank_score": 1.9248883724212646
+                },
+                {
+                    "citation": "[4]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 9,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p9::c3",
+                    "rerank_score": 1.3319664001464844
+                },
+                {
+                    "citation": "[5]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 19,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p19::c6",
+                    "rerank_score": 0.00295330211520195
+                }
+            ]
+        },
+        {
+            "id": "Q09",
+            "category": "unanswerable",
+            "question": "What is the exact number of parameters in the proposed EffNetV2-ViT model?",
+            "expected_answerable": false,
+            "answer": "Based on the provided research passages, the exact number of parameters in the proposed EffNetV2-ViT model is **not mentioned**. \n\nThe passages state that EfficientNetV2 utilizes Fused-MBConv blocks to shrink model size up to 6.8 times compared to earlier versions [1], and that the architecture employs EfficientNetV2 variants (Small, Medium, and Large) combined with a Vision Transformer encoder [2], [3], [5]. However, the supplied research passages do not contain sufficient information to provide the specific parameter count for the hybrid model.",
+            "source_checks": {
+                "EffNetV2-ViT": true
+            },
+            "source_passed": true,
+            "fact_checks": {
+                "matched": 0,
+                "total": 0,
+                "coverage": null
+            },
+            "abstained": true,
+            "answer_check_passed": true,
+            "retrieved_sources": [
+                {
+                    "citation": "[1]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 4,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p4::c5",
+                    "rerank_score": 3.2507543563842773
+                },
+                {
+                    "citation": "[2]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 5,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p5::c7",
+                    "rerank_score": 0.7542669177055359
+                },
+                {
+                    "citation": "[3]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 5,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p5::c2",
+                    "rerank_score": 0.5807806253433228
+                },
+                {
+                    "citation": "[4]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 1,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p1::c0",
+                    "rerank_score": 0.3153599202632904
+                },
+                {
+                    "citation": "[5]",
+                    "filename": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf",
+                    "page_number": 5,
+                    "chunk_id": "Hybrid_Deep_Learning_EfficientNetV2_and_Vision_Transformer_EffNetV2-ViT_Model_for_Breast_Cancer_Histopathological_Image_Classification.pdf::p5::c4",
+                    "rerank_score": 0.04576694965362549
+                }
+            ]
+        },
+        {
+            "id": "Q10",
+            "category": "exact_numerical",
+            "question": "What image-level and patient-level recognition accuracies does ADBNet achieve for magnification-independent classification?",
+            "expected_answerable": true,
+            "answer": "For magnification-independent classification, ADBNet achieves the following recognition accuracies:\n\n* **Image-level recognition accuracy:** 99.36% [1] (also reported as 99.37% for image classification in [3])\n* **Patient-level recognition accuracy:** 99.28% [1], [3]",
+            "source_checks": {
+                "ADBNet": true
+            },
+            "source_passed": true,
+            "fact_checks": {
+                "matched": 2,
+                "total": 2,
+                "coverage": 1.0,
+                "missing_facts": []
+            },
+            "abstained": false,
+            "answer_check_passed": true,
+            "retrieved_sources": [
+                {
+                    "citation": "[1]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 1,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p1::c3",
+                    "rerank_score": 7.020866394042969
+                },
+                {
+                    "citation": "[2]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 1,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p1::c2",
+                    "rerank_score": 6.179333209991455
+                },
+                {
+                    "citation": "[3]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 24,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p24::c1",
+                    "rerank_score": 4.001041412353516
+                },
+                {
+                    "citation": "[4]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 20,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p20::c0",
+                    "rerank_score": 2.5721826553344727
+                },
+                {
+                    "citation": "[5]",
+                    "filename": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf",
+                    "page_number": 17,
+                    "chunk_id": "ADBNet_An_Attention-Guided_Deep_Broad_Convolutional_Neural_Network_for_the_Classification_of_Breast_Cancer_Histopathology_Images.pdf::p17::c1",
+                    "rerank_score": 1.9186034202575684
+                }
+            ]
+        }
+    ]
+}

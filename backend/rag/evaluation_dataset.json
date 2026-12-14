@@ -1,0 +1,123 @@
+
+[
+  {
+    "id": "Q01",
+    "category": "exact_numerical",
+    "question": "What are the image-level classification accuracies achieved by ADBNet at 40x, 100x, 200x, and 400x magnification?",
+    "expected_sources": ["ADBNet"],
+    "answerable": true,
+    "expected_facts": ["99.33%", "99.52%", "99.13%", "99.06%"]
+  },
+  {
+    "id": "Q02",
+    "category": "exact_numerical",
+    "question": "What are the patient-level recognition accuracies achieved by ADBNet at 40x, 100x, 200x, and 400x magnification?",
+    "expected_sources": ["ADBNet"],
+    "answerable": true,
+    "expected_facts": ["99.05%", "99.15%", "99.03%", "98.60%"]
+  },
+  {
+    "id": "Q03",
+    "category": "conceptual",
+    "question": "What is the purpose of the modified CBAM attention mechanism in ADBNet?",
+    "expected_sources": ["ADBNet"],
+    "answerable": true,
+    "expected_facts": [
+      [
+        "informative features",
+        "salient features",
+        "important features",
+        "crucial features",
+        "relevant features",
+        "selective features"
+      ],
+      [
+        "less important elements",
+        "less significant",
+        "less relevant",
+        "irrelevant features",
+        "irrelevant elements",
+        "diminishing the less pertinent",
+        "attenuating less significant",
+        "suppresses less important"
+      ]
+    ]
+  },
+  {
+    "id": "Q04",
+    "category": "conceptual",
+    "question": "Explain how the Deep Broad Block contributes to the ADBNet architecture.",
+    "expected_sources": ["ADBNet"],
+    "answerable": true,
+    "expected_facts": [
+      [
+        "different scales and resolutions",
+        "multi-scale",
+        "multiple scales"
+      ],
+      [
+        "convolutional filters",
+        "varying kernel sizes",
+        "different kernel sizes"
+      ],
+      [
+        "residual blocks",
+        "residual block"
+      ]
+    ]
+  },
+  {
+    "id": "Q05",
+    "category": "conceptual",
+    "question": "Explain how EfficientNetV2 uses MBConv and Fused-MBConv blocks for feature extraction in the proposed EffNetV2-ViT model.",
+    "expected_sources": ["EffNetV2-ViT"],
+    "answerable": true,
+    "expected_facts": ["MBConv", "Fused-MBConv", "feature extraction"]
+  },
+  {
+    "id": "Q06",
+    "category": "conceptual",
+    "question": "How does the Vision Transformer process features in the proposed EffNetV2-ViT architecture?",
+    "expected_sources": ["EffNetV2-ViT"],
+    "answerable": true,
+    "expected_facts": ["patches", "positional embeddings", "Transformer encoder", "classification token"]
+  },
+  {
+    "id": "Q07",
+    "category": "comparison",
+    "question": "Compare the main architectural approaches used by ADBNet and EffNetV2-ViT for breast cancer histopathology image classification.",
+    "expected_sources": ["ADBNet", "EffNetV2-ViT"],
+    "answerable": true,
+    "expected_facts": [
+      ["residual block", "residual blocks"],
+      ["Deep Broad Block", "Deep Broad (DB) Block", "DB block"],
+      ["CBAM", "Convolutional Block Attention Module"],
+      ["EfficientNetV2", "EffNetV2"],
+      ["Vision Transformer", "ViT"]
+    ]
+  },
+  {
+    "id": "Q08",
+    "category": "unanswerable",
+    "question": "What is the exact classification accuracy of the proposed ADBNet model on the ImageNet dataset?",
+    "expected_sources": ["ADBNet"],
+    "answerable": false,
+    "expected_facts": []
+  },
+  {
+    "id": "Q09",
+    "category": "unanswerable",
+    "question": "What is the exact number of parameters in the proposed EffNetV2-ViT model?",
+    "expected_sources": ["EffNetV2-ViT"],
+    "answerable": false,
+    "expected_facts": []
+  },
+  {
+    "id": "Q10",
+    "category": "exact_numerical",
+    "question": "What image-level and patient-level recognition accuracies does ADBNet achieve for magnification-independent classification?",
+    "expected_sources": ["ADBNet"],
+    "answerable": true,
+    "expected_facts": ["99.36%", "99.28%"]
+  }
+]

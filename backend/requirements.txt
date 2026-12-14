@@ -23,6 +23,7 @@ shap==0.52.0
 
 # PDF Reporting, Visualization & Verification
 reportlab==5.1.0
+pymupdf==2.2
 matplotlib==3.11.1
 requests==2.34.2
 tqdm==4.70.0
