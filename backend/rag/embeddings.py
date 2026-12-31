@@ -11,6 +11,7 @@ filename, and page number metadata.
 import time
 from typing import Any, Dict, List
 
+from functools import lru_cache
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
@@ -100,26 +101,48 @@ def embed_chunks(
     return embedded_chunks
 
 
-def embed_query(
-    query: str,
-    model_name: str = MODEL_NAME,
-    normalize_embeddings: bool = True,
-) -> List[float]:
-    """Generate a single 384-dimensional embedding for a text query."""
-    cleaned_query = (query or "").strip()
-    if not cleaned_query:
-        raise ValueError("Cannot generate an embedding for an empty query string.")
+@lru_cache(maxsize=128)
+def _cached_embed_query(
+    cleaned_query: str,
+    model_name: str,
+    normalize_embeddings: bool
+) -> tuple:
 
     model = get_embedding_model(model_name)
+
     vector = model.encode(
         [cleaned_query],
         show_progress_bar=False,
         convert_to_numpy=True,
         normalize_embeddings=normalize_embeddings,
     )
+
     vector = np.asarray(vector, dtype=np.float32)
     _validate_vectors(vector, expected_count=1)
-    return vector[0].tolist()
+
+    return tuple(vector[0].tolist())
+
+
+def embed_query(
+    query: str,
+    model_name: str = MODEL_NAME,
+    normalize_embeddings: bool = True,
+) -> List[float]:
+
+    cleaned_query = (query or "").strip()
+
+    if not cleaned_query:
+        raise ValueError(
+            "Cannot generate an embedding for an empty query string."
+        )
+
+    return list(
+        _cached_embed_query(
+            cleaned_query,
+            model_name,
+            normalize_embeddings
+        )
+    )
 
 
 if __name__ == "__main__":

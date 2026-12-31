@@ -158,12 +158,16 @@ class VectorStore:
                 "n_results must be a positive integer."
             )
 
-        if self.collection.count() == 0:
+
+        total_count = self.collection.count()
+        if total_count == 0:
             return []
+
+        effective_n = min(n_results, total_count)
 
         query_arguments = {
             "query_embeddings": [query_embedding],
-            "n_results": n_results,
+            "n_results": effective_n,
             "include": [
                 "documents",
                 "metadatas",

@@ -5,7 +5,6 @@ Stage 8: Rerank and select relevant research passages.
 """
 
 from typing import Any, Dict, List
-from collections import Counter
 
 from sentence_transformers import CrossEncoder
 
@@ -64,7 +63,7 @@ class Reranker:
 
         scores = self.model.predict(
             pairs,
-            batch_size=4,
+            batch_size=8,
             show_progress_bar=False
         )
 

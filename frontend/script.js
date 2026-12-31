@@ -41,6 +41,7 @@ function navigate(view) {
     overview: 'Project Overview',
     ann: 'Tabular Analysis',
     cnn: 'Image Analysis',
+    research: 'ResearchMind AI',
     about: 'About the Project'
   })[view] || 'Project Overview';
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -431,3 +432,225 @@ if ($('cnn-pdf-btn')) {
     }
   });
 }
+
+// ResearchMind AI Chat Workflow
+let isResearchLoading = false;
+
+function appendInlineFormatting(target, text) {
+  const parts = String(text).split(/(\*\*[^*]+\*\*)/g);
+  parts.forEach(part => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      const strong = document.createElement('strong');
+      strong.textContent = part.slice(2, -2);
+      target.appendChild(strong);
+    } else if (part) {
+      target.appendChild(document.createTextNode(part));
+    }
+  });
+}
+
+function renderFormattedAnswer(container, answerText) {
+  const lines = String(answerText || '').split(/\r?\n/);
+  let listEl = null;
+
+  const flushList = () => {
+    if (listEl) {
+      container.appendChild(listEl);
+      listEl = null;
+    }
+  };
+
+  lines.forEach(rawLine => {
+    const line = rawLine.trim();
+    if (!line) {
+      flushList();
+      return;
+    }
+    if (line === '---' || line === '***') {
+      flushList();
+      return;
+    }
+    const headingMatch = line.match(/^#{1,4}\s+(.+)$/);
+    if (headingMatch) {
+      flushList();
+      const h = document.createElement('h4');
+      appendInlineFormatting(h, headingMatch[1]);
+      container.appendChild(h);
+      return;
+    }
+    const bulletMatch = line.match(/^(?:[-*]|\d+\.)\s+(.+)$/);
+    if (bulletMatch) {
+      if (!listEl) listEl = document.createElement('ul');
+      const li = document.createElement('li');
+      appendInlineFormatting(li, bulletMatch[1]);
+      listEl.appendChild(li);
+      return;
+    }
+    flushList();
+    const p = document.createElement('p');
+    appendInlineFormatting(p, line);
+    container.appendChild(p);
+  });
+
+  flushList();
+  if (!container.hasChildNodes()) {
+    const p = document.createElement('p');
+    p.textContent = String(answerText || '');
+    container.appendChild(p);
+  }
+}
+
+function appendResearchMessage(role, content, sources) {
+  const history = $('research-messages');
+  if (!history) return;
+
+  const row = document.createElement('div');
+  row.className = `chat-msg ${role}`;
+
+  const bubble = document.createElement('div');
+  bubble.className = 'chat-bubble';
+
+  const roleEl = document.createElement('div');
+  roleEl.className = 'chat-role';
+  roleEl.textContent = role === 'user' ? 'You' : 'ResearchMind AI';
+  bubble.appendChild(roleEl);
+
+  if (role === 'user') {
+    const p = document.createElement('p');
+    p.className = 'chat-text';
+    p.textContent = content;
+    bubble.appendChild(p);
+  } else {
+    const body = document.createElement('div');
+    body.className = 'chat-body';
+    renderFormattedAnswer(body, content);
+    bubble.appendChild(body);
+
+    if (Array.isArray(sources) && sources.length > 0) {
+      const srcWrap = document.createElement('div');
+      srcWrap.className = 'chat-sources';
+
+      const srcTitle = document.createElement('div');
+      srcTitle.className = 'chat-sources-title';
+      srcTitle.textContent = 'Sources';
+      srcWrap.appendChild(srcTitle);
+
+      const list = document.createElement('ul');
+      list.className = 'chat-sources-list';
+
+      sources.forEach(src => {
+        const li = document.createElement('li');
+        li.className = 'chat-source-item';
+
+        const cit = document.createElement('span');
+        cit.className = 'chat-citation';
+        cit.textContent = src.citation || '';
+
+        const file = document.createElement('span');
+        file.className = 'chat-source-file';
+        file.textContent = src.filename || 'Unknown source';
+
+        const page = document.createElement('span');
+        page.className = 'chat-source-page';
+        page.textContent = src.page_number !== null && src.page_number !== undefined
+          ? `Page ${src.page_number}`
+          : 'Page N/A';
+
+        li.append(cit, file, page);
+        list.appendChild(li);
+      });
+
+      srcWrap.appendChild(list);
+      bubble.appendChild(srcWrap);
+    }
+  }
+
+  row.appendChild(bubble);
+  history.appendChild(row);
+  history.scrollTop = history.scrollHeight;
+}
+
+function setResearchLoading(loading) {
+  isResearchLoading = loading;
+  if ($('research-loading')) $('research-loading').classList.toggle('hidden', !loading);
+  if ($('research-send')) {
+    $('research-send').disabled = loading;
+    $('research-send').textContent = loading ? 'Thinking…' : 'Send →';
+  }
+  if ($('research-input')) $('research-input').disabled = loading;
+  document.querySelectorAll('.research-suggestion').forEach(btn => {
+    btn.disabled = loading;
+  });
+}
+
+function showResearchError(message) {
+  const errEl = $('research-error');
+  if (errEl) {
+    errEl.textContent = message;
+    errEl.classList.remove('hidden');
+  }
+  toast(message);
+}
+
+function clearResearchError() {
+  const errEl = $('research-error');
+  if (errEl) {
+    errEl.textContent = '';
+    errEl.classList.add('hidden');
+  }
+}
+
+async function submitResearchQuestion(rawQuestion) {
+  if (isResearchLoading) return;
+  const question = String(rawQuestion || '').trim();
+  if (!question) {
+    showResearchError('Please enter a research question before sending.');
+    return;
+  }
+
+  clearResearchError();
+  appendResearchMessage('user', question);
+  if ($('research-input')) $('research-input').value = '';
+  setResearchLoading(true);
+
+  try {
+    const data = await fetchJSON(`${API_BASE}/research/ask`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question })
+    });
+
+    if (!data || typeof data.answer !== 'string') {
+      throw new Error('Unexpected response format from ResearchMind backend.');
+    }
+
+    appendResearchMessage('assistant', data.answer, data.sources || []);
+  } catch (err) {
+    showResearchError(err.message || 'Failed to retrieve a research answer.');
+  } finally {
+    setResearchLoading(false);
+    if ($('research-input')) $('research-input').focus();
+  }
+}
+
+if ($('research-form')) {
+  $('research-form').addEventListener('submit', event => {
+    event.preventDefault();
+    submitResearchQuestion($('research-input') ? $('research-input').value : '');
+  });
+}
+
+if ($('research-input')) {
+  $('research-input').addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      submitResearchQuestion($('research-input').value);
+    }
+  });
+}
+
+document.querySelectorAll('.research-suggestion').forEach(btn => {
+  btn.addEventListener('click', () => {
+    submitResearchQuestion(btn.dataset.question || btn.textContent);
+  });
+});

@@ -11,6 +11,7 @@ from typing import Any, Dict, List
 
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 
 from retriever import Retriever
 from reranker import Reranker
@@ -47,6 +48,17 @@ class ResearchAssistant:
             "GEMINI_MODEL",
             "gemini-3.8-flash"
         )
+        raw_fallbacks = os.getenv(
+            "GEMINI_FALLBACK_MODELS",
+            "gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+        )
+        self.fallback_models = [
+            m.strip() for m in raw_fallbacks.split(",")
+            if m.strip() and m.strip() != self.model
+        ]
+        # Track the currently healthy model across calls to avoid burning
+        # free-tier quota repeatedly on an overloaded/rate-limited primary.
+        self._active_model = self.model
 
         if not api_key:
             raise RuntimeError(
@@ -60,7 +72,15 @@ class ResearchAssistant:
         ):
             raise ValueError("top_k must be a positive integer.")
 
-        self.client = genai.Client(api_key=api_key)
+        self.client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(
+                timeout=30000,
+                retry_options=types.HttpRetryOptions(
+                    attempts=1,
+                ),
+            ),
+        )
 
         # Retrieval and reranking components
         self.retriever = Retriever()
@@ -426,23 +446,43 @@ Write a clear, technically accurate answer with citations.
         # Step 6: Generate answer using Gemini
         # -------------------------------------------------
 
-        last_err = None
+        candidate_models = [self._active_model] + [
+            m for m in ([self.model] + self.fallback_models)
+            if m != self._active_model
+        ]
         response = None
-        for attempt in range(2):
+        used_model = self._active_model
+        last_error = None
+
+        for idx, candidate_model in enumerate(candidate_models):
             try:
                 response = self.client.interactions.create(
-                    model=self.model,
-                    input=prompt,
-                    timeout=60.0
+                    model=candidate_model,
+                    input=prompt
                 )
+                used_model = candidate_model
+                self._active_model = candidate_model
                 break
             except Exception as exc:
-                last_err = exc
-                if attempt == 1:
+                last_error = exc
+                msg_lower = str(exc).lower()
+                is_transient = isinstance(exc, TimeoutError) or any(
+                    tok in msg_lower
+                    for tok in (
+                        "503", "429", "504",
+                        "unavailable", "resource_exhausted",
+                        "timeout", "timed out"
+                    )
+                )
+                if not is_transient or idx == len(candidate_models) - 1:
                     raise
+                print(
+                    f"[WARN] Model '{candidate_model}' failed ({exc}). "
+                    f"Switching session model to '{candidate_models[idx + 1]}'."
+                )
 
-        if response is None and last_err is not None:
-            raise last_err
+        if response is None and last_error is not None:
+            raise last_error
 
         answer = response.output_text
 
@@ -470,7 +510,8 @@ Write a clear, technically accurate answer with citations.
         return {
             "question": question,
             "answer": answer,
-            "sources": sources
+            "sources": sources,
+            "model_used": used_model
         }
 
 # ---------------------------------------------------------
@@ -482,9 +523,9 @@ if __name__ == "__main__":
     assistant = ResearchAssistant(top_k=5)
 
     question = (
-        "What are the image-level classification accuracies "
-    "achieved by ADBNet at 40x, 100x, 200x, and 400x "
-    "magnification?"
+         "Compare the architectures of ADBNet and "
+    "EffNetV2-ViT. Explain their main components "
+    "and how they process histopathological images."
     )
 
     print("\n=== OncoExplain Research Assistant ===")

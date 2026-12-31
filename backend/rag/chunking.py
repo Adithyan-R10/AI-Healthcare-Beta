@@ -4,7 +4,7 @@ Stage 2 of the OncoExplain RAG module: Text Chunking.
 
 Splits page-level documents from `ingestion.py` into overlapping text chunks
 (~800 characters with 150-character overlap), preserves document metadata
-(`filename`, `page_number`, `chunk_index`), and assigns a unique ID to every chunk
+(`document_id`, `filename`, `page_number`, `chunk_index`), and assigns a unique ID to every chunk
 so the output can be passed directly to embedding and vector store stages.
 """
 
@@ -84,6 +84,7 @@ def chunk_documents(
             "id": "<filename>::p<page_number>::c<chunk_index>",
             "text": "...",
             "metadata": {
+                "document_id": "...",
                 "filename": "...",
                 "page_number": 1,
                 "chunk_index": 0,
@@ -97,6 +98,7 @@ def chunk_documents(
         raw_text = page_record.get("text", "")
         meta = page_record.get("metadata", {})
         filename = str(meta.get("filename", "unknown.pdf"))
+        document_id = str(meta.get("document_id", filename))
         page_number = int(meta.get("page_number", 1))
 
         text_chunks = split_text_into_chunks(
@@ -118,6 +120,7 @@ def chunk_documents(
                 "id": chunk_id,
                 "text": chunk_text,
                 "metadata": {
+                    "document_id": document_id,
                     "filename": filename,
                     "page_number": page_number,
                     "chunk_index": chunk_index,

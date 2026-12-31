@@ -9,6 +9,8 @@ Multimodal support:
 
 from pathlib import Path
 import io
+import sys
+import threading
 import datetime
 from typing import Optional
 
@@ -167,6 +169,36 @@ class TabularReportRequest(BaseModel):
     shap_explanation: Optional[list] = Field(default_factory=list)
     lime_explanation: Optional[list] = Field(default_factory=list)
     rules: Optional[list] = Field(default_factory=list)
+
+
+class ResearchQuestionRequest(BaseModel):
+    question: str = Field(
+        ...,
+        description="Research question to answer using the ResearchMind RAG pipeline."
+    )
+
+
+# =========================================================
+# Lazy Loader: ResearchMind RAG Assistant
+# =========================================================
+
+RAG_DIR = BASE_DIR / "rag"
+_research_assistant = None
+_research_assistant_lock = threading.Lock()
+
+
+def get_research_assistant():
+    """Lazily initialize and reuse a single ResearchAssistant instance."""
+    global _research_assistant
+    if _research_assistant is None:
+        with _research_assistant_lock:
+            if _research_assistant is None:
+                rag_path = str(RAG_DIR)
+                if rag_path not in sys.path:
+                    sys.path.insert(0, rag_path)
+                from llm import ResearchAssistant
+                _research_assistant = ResearchAssistant()
+    return _research_assistant
 
 
 # =========================================================
@@ -439,6 +471,26 @@ async def report_image(file: UploadFile = File(...)):
         raise
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Failed to generate image PDF: {exc}")
+
+
+# =========================================================
+# ResearchMind RAG Endpoint
+# =========================================================
+
+@app.post("/research/ask")
+def research_ask(req: ResearchQuestionRequest):
+    """Answer a research question using the lazily initialized ResearchMind RAG pipeline."""
+    question = req.question.strip()
+    if not question:
+        raise HTTPException(status_code=400, detail="Question cannot be empty.")
+
+    try:
+        assistant = get_research_assistant()
+        return assistant.answer_question(question)
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Research RAG query failed: {exc}")
 
 
 if __name__ == "__main__":
